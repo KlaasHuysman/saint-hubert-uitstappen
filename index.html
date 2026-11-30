@@ -10,9 +10,9 @@
 <style>
 /*
 VOICE: warm, speels, praktisch — een gids voor ouders van kleuters
-IDEA: een wandelkaart van het Ardense woud, elke uitstap een bordje langs het pad
-PICTURE: winters sparrenbos met hert, heuvels en sneeuw in het eerste scherm
-COLOUR and TYPE: sparrengroen dominant, sneeuwwit, bessenrood accent; Fredoka + Nunito
+IDEA: een wandelkaart van het Ardense woud in de lente, elke uitstap een bordje langs het pad
+PICTURE: lentebos met hinde en kalfje, bloemen en zon in het eerste scherm
+COLOUR and TYPE: sparrengroen dominant, lentegroen steun, bessenrood accent; Fredoka + Nunito
 LAYOUT: scène bovenaan, filterrij, kaarten in raster, dagplan, bronnen
 */
 :root{color-scheme:light dark;
@@ -25,7 +25,7 @@ h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;
 a{color:inherit}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:var(--fir);color:var(--snow);position:relative;overflow:hidden}
+header{background:var(--fir);color:var(--snow)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(34px,5vw,52px)}
 .hero p{font-size:17px;max-width:34em;opacity:.92;margin:16px 0 0}
@@ -35,7 +35,7 @@ header{background:var(--fir);color:var(--snow);position:relative;overflow:hidden
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
 .filters button{font:600 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--fir2);background:transparent;color:var(--ink);cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--fir2);color:#fff}
-.filters button:focus-visible,.close:focus-visible,.go:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.filters button:focus-visible,.close:focus-visible,.go:focus-visible,.ad-btn:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .card h3{font-size:24px}
@@ -44,7 +44,7 @@ header{background:var(--fir);color:var(--snow);position:relative;overflow:hidden
 :root[data-theme=dark] .km{color:#7fc7a0}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:light-dark(#e6f1ea,#1d3a2b);white-space:nowrap}
-.tag.warn{background:light-dark(#fde3e1,#4a1f1c);color:light-dark(#9a2620,#ffb4ae)}
+.tag.warn{background:light-dark(#fde3e1,#4a1f1c);color:light-dark(#9a2620,#ffb4ae);white-space:normal}
 .tag.ok{background:light-dark(#dff3e6,#1c4430)}
 .card ul{margin:0;padding-left:20px}
 .card li{margin:3px 0}
@@ -58,18 +58,19 @@ header{background:var(--fir);color:var(--snow);position:relative;overflow:hidden
 .note{font-size:14px;color:var(--soft)}
 footer{border-top:1px solid var(--line)}
 footer li{margin:4px 0}
-/* whiskey pop-up */
+/* drank-pop-up */
 .ad{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,10,8,.55);z-index:50;padding:16px}
 .ad.show{display:grid}
-.ad-box{width:min(420px,100%);background:linear-gradient(160deg,#2a1608,#5b3214 60%,#a0621f);color:#fbe9cf;border-radius:20px;padding:28px 24px 20px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center}
-.ad-box h2{font-family:"Playfair Display",serif;font-size:34px;font-weight:700;color:#ffd58a}
-.ad-box em{font-family:"Playfair Display",serif;font-size:18px;display:block;margin:8px 0 14px}
+.ad-box{width:min(420px,100%);color:#fbe9cf;border-radius:20px;padding:28px 24px 20px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.45);text-align:center}
+.ad-box h2{font-family:"Playfair Display",serif;font-size:32px;font-weight:700;color:#ffd58a}
+.ad-kind{font-size:13px;font-weight:800;letter-spacing:.02em;opacity:.85;margin-top:4px}
+.ad-box em{font-family:"Playfair Display",serif;font-size:18px;display:block;margin:10px 0 16px}
 .ad-box svg{width:110px;height:150px;display:block;margin:0 auto 10px}
 .ad-small{font-size:13px;opacity:.85;margin-top:14px}
 .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer}
 .ad-btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#ffd58a;color:#2a1608;cursor:pointer}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:no-preference){.ad.show .ad-box{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}}.snowf{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(340px)}}}
+@media(prefers-reduced-motion:no-preference){.ad.show .ad-box{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}}.bfly{animation:fly 6s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(40px,-25px)}}}
 </style>
 </head>
 <body>
@@ -77,37 +78,54 @@ footer li{margin:4px 0}
   <div class="wrap hero">
     <div>
       <h1>Uitstappen rond Saint-Hubert voor kinderen van 3 tot 6</h1>
-      <p>Dieren kijken, ravotten bij regen en wandelen in het Ardense woud. Bij elke uitstap staat of hij ook in de winter open is en voor welke leeftijd hij het best past.</p>
-      <div class="meta"><span class="pill">Leeftijd 3–6 jaar</span><span class="pill">Winter 2026–2027</span><span class="pill">6 uitstappen</span></div>
+      <p>Dieren kijken, ravotten in het bos en spelen in de grootste speeltuinen van de streek. Gekozen voor een uitstap in mei, met bij elke plek de leeftijd waarvoor hij het best past.</p>
+      <div class="meta"><span class="pill">Leeftijd 3–6 jaar</span><span class="pill">Mei</span><span class="pill">8 uitstappen</span></div>
     </div>
-    <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Besneeuwd sparrenbos met een hert">
+    <svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Lentebos met een hinde en een kalfje tussen de bloemen">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9e8"/><stop offset="1" stop-color="#eaf4f8"/></linearGradient>
-        <symbol id="fir" viewBox="0 0 60 120"><rect x="26" y="98" width="8" height="22" fill="#4a3322"/><polygon points="30,0 4,50 56,50" fill="#173d2c"/><polygon points="30,24 0,80 60,80" fill="#1f4d3a"/><polygon points="30,50 -4,104 64,104" fill="#2f6b50"/><polygon points="30,0 18,24 42,24" fill="#fff" opacity=".9"/><polygon points="30,26 14,56 46,56" fill="#fff" opacity=".55"/></symbol>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ef"/><stop offset="1" stop-color="#e3f4fb"/></linearGradient>
+        <symbol id="fir" viewBox="0 0 60 120"><rect x="26" y="98" width="8" height="22" fill="#4a3322"/><polygon points="30,0 4,50 56,50" fill="#173d2c"/><polygon points="30,24 0,80 60,80" fill="#1f4d3a"/><polygon points="30,50 -4,104 64,104" fill="#2f6b50"/></symbol>
+        <symbol id="flw" viewBox="0 0 20 20"><circle cx="10" cy="5" r="4" fill="currentColor"/><circle cx="15" cy="10" r="4" fill="currentColor"/><circle cx="10" cy="15" r="4" fill="currentColor"/><circle cx="5" cy="10" r="4" fill="currentColor"/><circle cx="10" cy="10" r="3" fill="#ffd23f"/></symbol>
       </defs>
       <rect width="640" height="400" rx="22" fill="url(#sky)"/>
-      <circle cx="520" cy="80" r="38" fill="#fff6d8"/>
-      <path d="M0 250 Q160 170 320 230 T640 200 V400 H0Z" fill="#7fa894"/>
-      <path d="M0 300 Q200 240 400 290 T640 270 V400 H0Z" fill="#eef5f1"/>
+      <circle cx="520" cy="80" r="40" fill="#ffe27a"/>
+      <circle cx="520" cy="80" r="56" fill="#ffe27a" opacity=".25"/>
+      <path d="M0 250 Q160 170 320 230 T640 200 V400 H0Z" fill="#6fae7f"/>
+      <path d="M0 300 Q200 240 400 290 T640 270 V400 H0Z" fill="#9ed36f"/>
       <use href="#fir" x="30" y="150" width="70" height="140"/>
       <use href="#fir" x="90" y="120" width="90" height="180"/>
       <use href="#fir" x="470" y="140" width="80" height="160"/>
       <use href="#fir" x="540" y="110" width="95" height="190"/>
       <use href="#fir" x="400" y="190" width="55" height="110"/>
-      <!-- hert -->
-      <g transform="translate(250 228)">
+      <g style="color:#fff"><use href="#flw" x="60" y="330" width="16" height="16"/><use href="#flw" x="150" y="350" width="14" height="14"/><use href="#flw" x="560" y="335" width="16" height="16"/></g>
+      <g style="color:#f28cb1"><use href="#flw" x="110" y="315" width="14" height="14"/><use href="#flw" x="480" y="350" width="16" height="16"/><use href="#flw" x="610" y="360" width="12" height="12"/></g>
+      <g style="color:#8fa8ff"><use href="#flw" x="200" y="325" width="12" height="12"/><use href="#flw" x="430" y="330" width="13" height="13"/></g>
+      <!-- hinde -->
+      <g transform="translate(230 220)">
         <ellipse cx="60" cy="98" rx="70" ry="8" fill="#000" opacity=".12"/>
         <rect x="22" y="58" width="9" height="40" rx="4" fill="#7a4b2a"/><rect x="40" y="60" width="9" height="38" rx="4" fill="#6a3f22"/>
         <rect x="82" y="58" width="9" height="40" rx="4" fill="#7a4b2a"/><rect x="98" y="60" width="9" height="38" rx="4" fill="#6a3f22"/>
-        <ellipse cx="64" cy="50" rx="50" ry="22" fill="#9a6338"/>
-        <ellipse cx="64" cy="58" rx="36" ry="10" fill="#c48f62"/>
-        <path d="M100 40 L118 4 L134 10 L122 44Z" fill="#9a6338"/>
-        <ellipse cx="132" cy="10" rx="16" ry="11" fill="#9a6338"/>
+        <ellipse cx="64" cy="50" rx="50" ry="22" fill="#a66a3a"/>
+        <ellipse cx="64" cy="58" rx="36" ry="10" fill="#c99467"/>
+        <path d="M100 40 L118 4 L134 10 L122 44Z" fill="#a66a3a"/>
+        <ellipse cx="132" cy="10" rx="16" ry="11" fill="#a66a3a"/>
         <circle cx="146" cy="12" r="3.5" fill="#2a1a10"/><circle cx="136" cy="6" r="2.2" fill="#2a1a10"/>
-        <path d="M124 0 L118 -26 M118 -26 L108 -36 M118 -26 L124 -40 M130 0 L136 -24 M136 -24 L130 -38 M136 -24 L146 -34" stroke="#5a3a20" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="122" cy="-6" rx="5" ry="10" fill="#8a5530" transform="rotate(-25 122 -6)"/>
         <ellipse cx="18" cy="42" rx="7" ry="6" fill="#f3e6d6"/>
       </g>
-      <g fill="#fff" opacity=".9" class="snowf"><circle cx="60" cy="20" r="3"/><circle cx="180" cy="50" r="2.5"/><circle cx="300" cy="10" r="3"/><circle cx="420" cy="40" r="2"/><circle cx="600" cy="25" r="3"/><circle cx="250" cy="70" r="2"/></g>
+      <!-- kalfje met vlekjes -->
+      <g transform="translate(395 268) scale(.6)">
+        <ellipse cx="60" cy="98" rx="60" ry="8" fill="#000" opacity=".12"/>
+        <rect x="26" y="58" width="9" height="40" rx="4" fill="#8a5530"/><rect x="44" y="60" width="9" height="38" rx="4" fill="#7a4b2a"/>
+        <rect x="80" y="58" width="9" height="40" rx="4" fill="#8a5530"/><rect x="96" y="60" width="9" height="38" rx="4" fill="#7a4b2a"/>
+        <ellipse cx="64" cy="50" rx="46" ry="21" fill="#c0793f"/>
+        <g fill="#fff3e2"><circle cx="44" cy="44" r="4"/><circle cx="60" cy="38" r="3.5"/><circle cx="76" cy="44" r="4"/><circle cx="52" cy="54" r="3"/><circle cx="70" cy="55" r="3"/><circle cx="88" cy="40" r="3"/></g>
+        <path d="M96 40 L112 6 L128 12 L118 44Z" fill="#c0793f"/>
+        <ellipse cx="126" cy="12" rx="15" ry="11" fill="#c0793f"/>
+        <circle cx="139" cy="14" r="3.2" fill="#2a1a10"/><circle cx="130" cy="8" r="2.2" fill="#2a1a10"/>
+        <ellipse cx="116" cy="-4" rx="5" ry="10" fill="#a0602e" transform="rotate(-25 116 -4)"/>
+      </g>
+      <g class="bfly" transform="translate(180 170)"><ellipse cx="-6" cy="0" rx="7" ry="5" fill="#ff9f1c"/><ellipse cx="6" cy="0" rx="7" ry="5" fill="#ff9f1c"/><rect x="-1" y="-5" width="2" height="10" fill="#3a2a1a"/></g>
     </svg>
   </div>
 </header>
@@ -119,21 +137,21 @@ footer li{margin:4px 0}
       <div class="filters" role="group" aria-label="Filter">
         <button id="f-all" data-f="all" aria-pressed="true">Alles</button>
         <button id="f-out" data-f="buiten" aria-pressed="false">Buiten</button>
-        <button id="f-in" data-f="binnen" aria-pressed="false">Binnen (regen)</button>
-        <button id="f-win" data-f="winter" aria-pressed="false">Open in de winter</button>
+        <button id="f-in" data-f="binnen" aria-pressed="false">Binnen (bij regen)</button>
+        <button id="f-free" data-f="gratis" aria-pressed="false">Gratis voor kleuters</button>
       </div>
       <div class="grid" id="grid"></div>
-      <p class="note">De afstanden vanaf Saint-Hubert zijn eigen schattingen. De uren en prijzen werden opgezocht op 30 november 2026. Controleer ze altijd via de link voor je vertrekt.</p>
+      <p class="note">De afstanden vanaf Saint-Hubert zijn eigen schattingen. De uren en prijzen werden opgezocht op 30 november 2026 en kunnen voor mei veranderd zijn. Controleer ze altijd via de link voor je vertrekt.</p>
     </div>
   </section>
 
   <section class="band plan">
     <div class="wrap">
-      <h2 style="font-size:32px">Voorstel voor de kerstvakantie</h2>
+      <h2 style="font-size:32px">Voorstel voor een lang weekend in mei</h2>
       <div class="days">
-        <div class="day"><b>Dag 1 — Saint-Hubert</b>In de voormiddag naar het wildpark (draagzak mee). Is het weer slecht, ga dan 's namiddags naar Fun Galaxy in Libramont. Is het droog, dan kan het Parc de Bonance.</div>
-        <div class="day"><b>Dag 2 — Han-sur-Lesse</b>Het wildpark van het Domaine des Grottes de Han met het kerstthema. Sla de grot over met een 3-jarige: 367 treden en 9 °C.</div>
-        <div class="day"><b>Vanaf eind februari</b>Het openluchtmuseum Fourneau Saint-Michel, met oude boerderijen en een schooltje. Kinderen tot 5 jaar mogen gratis binnen.</div>
+        <div class="day"><b>Dag 1 — Saint-Hubert</b>In de voormiddag naar het wildpark. In mei is de kans groot dat je jonge everzwijnen en hertenkalfjes ziet. 's Namiddags naar het openluchtmuseum Fourneau Saint-Michel (op maandag gesloten).</div>
+        <div class="day"><b>Dag 2 — Han-sur-Lesse</b>Het wildpark met de safari-car (ongeveer 1u30), zodat kleine beentjes niet te ver moeten stappen. De grot doe je enkel met een 5- à 6-jarige die graag stapt.</div>
+        <div class="day"><b>Dag 3 — Ravotten</b>Een hele dag Chevetogne, met 14 speeltuinen, of het Parc Chlorophylle met boomtoppenpad en houten speeltoestellen. Neem een picknick mee.</div>
       </div>
     </div>
   </section>
@@ -147,11 +165,12 @@ footer li{margin:4px 0}
 </footer>
 
 <div class="ad" id="ad" role="dialog" aria-modal="true" aria-labelledby="ad-title">
-  <div class="ad-box">
+  <div class="ad-box" id="ad-box">
     <button class="close" id="ad-close" aria-label="Sluiten">×</button>
-    <svg viewBox="0 0 110 150" aria-hidden="true"><rect x="44" y="4" width="22" height="26" rx="4" fill="#3b2410"/><path d="M40 30h30l12 24v84a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V54Z" fill="#c9852f"/><path d="M28 80h54v46H28z" fill="#e8b863" opacity=".55"/><rect x="34" y="70" width="42" height="40" rx="4" fill="#f7ead2"/><text x="55" y="88" text-anchor="middle" font-family="Playfair Display,serif" font-size="9" fill="#3b2410">GLEN</text><text x="55" y="100" text-anchor="middle" font-family="Playfair Display,serif" font-size="9" fill="#3b2410">HUBERTUS</text></svg>
+    <svg viewBox="0 0 110 150" aria-hidden="true"><rect x="44" y="4" width="22" height="26" rx="4" fill="#3b2410"/><path id="ad-glass" d="M40 30h30l12 24v84a8 8 0 0 1-8 8H36a8 8 0 0 1-8-8V54Z" fill="#c9852f"/><path d="M28 80h54v46H28z" fill="#e8b863" opacity=".55"/><rect x="34" y="70" width="42" height="40" rx="4" fill="#f7ead2"/><text id="ad-l1" x="55" y="88" text-anchor="middle" font-family="Playfair Display,serif" font-size="9" fill="#3b2410">GLEN</text><text id="ad-l2" x="55" y="100" text-anchor="middle" font-family="Playfair Display,serif" font-size="9" fill="#3b2410">HUBERTUS</text></svg>
     <h2 id="ad-title">Glen Hubertus 12</h2>
-    <em>De kinderen slapen. Jij verdient dit.</em>
+    <div class="ad-kind" id="ad-kind">Single malt whisky</div>
+    <em id="ad-line">De kinderen slapen. Jij verdient dit.</em>
     <button class="ad-btn" id="ad-ok">Proost, ik ga verder</button>
     <p class="ad-small">Fictief merk · Geniet, drink met mate · Niet verkocht aan min-18-jarigen</p>
   </div>
@@ -160,35 +179,46 @@ footer li{margin:4px 0}
 <script>
 {
 const items=[
- {n:"Wildpark Saint-Hubert",p:"Saint-Hubert",km:"2 km",t:"buiten",w:true,age:"3+",ageOk:true,
-  pts:["Herten, everzwijnen, hindes, boerderijdieren en klein wild","Rondje van ongeveer 1u30","Elke dag behalve donderdag, 10:00–17:30 (volgens RTBF)","€5 volwassene · €3 kind"],
+ {n:"Wildpark Saint-Hubert",p:"Saint-Hubert",km:"2 km",t:"buiten",free:false,age:"3+",ageOk:true,
+  pts:["Herten, everzwijnen, hindes, boerderijdieren en klein wild","In het voorjaar zie je vaak jonge everzwijnen en hertenkalfjes","Rondje van ongeveer 1u30","Elke dag behalve donderdag, 10:00–17:30 (volgens RTBF)","€5 volwassene · €3 kind"],
   warn:"Niet toegankelijk met buggy, neem een draagzak mee",
   url:"https://365.be/en/attractions/nature-aquariums-animal-parks-zoos-saint-hubert-saint-hubert-wildlife-park",site:"365.be"},
- {n:"Domaine des Grottes de Han – wildpark",p:"Han-sur-Lesse",km:"ca. 35 km",t:"buiten",w:true,age:"3+ (grot: 5–6+)",ageOk:true,
-  pts:["Open tijdens de hele kerstvakantie: “A Frosty Christmas”","Wildpark met rendieren, wolven en poolvossen","Seizoenssluiting vanaf 12 november 2026, buiten de vakanties"],
-  warn:"Grot in de winter: 1u45, 9 °C, 367 treden",
+ {n:"Fourneau Saint-Michel",p:"Saint-Hubert",km:"ca. 8 km",t:"buiten",free:true,age:"3+",ageOk:true,
+  pts:["Openluchtmuseum met meer dan 50 oude gebouwen: boerderijen, een school, een bakoven","Museum open van ca. eind februari tot begin november, 09:30–17:00, op maandag dicht","0–5 jaar gratis · 6–12 jaar €2 · volwassene €5","Gratis op de eerste zondag van de maand"],
+  url:"https://www.fourneausaintmichel.be",site:"fourneausaintmichel.be"},
+ {n:"Domaine des Grottes de Han – wildpark",p:"Han-sur-Lesse",km:"ca. 35 km",t:"buiten",free:true,age:"3+ (grot: 5–6+)",ageOk:true,
+  pts:["Wildpark van 250 ha met dieren uit heel Europa","Met de safari-car ongeveer 1u30, te voet minstens 3 uur","Kinderen jonger dan 4 jaar mogen gratis binnen; 4–11 jaar betaalt kindertarief"],
+  warn:"De grot telt meer dan 360 treden en is 9 °C, eerder voor 5- à 6-jarigen",
   url:"https://grotte-de-han.be/en/opening-times",site:"grotte-de-han.be"},
- {n:"Fun Galaxy",p:"Libramont",km:"ca. 25 km",t:"binnen",w:true,age:"3+",ageOk:true,
-  pts:["Speeltuin van 160 m² op twee niveaus voor de jongsten","Je kunt er ook eten","Recent geopend: kijk de uren na"],
-  url:"https://www.dhnet.be/regions/luxembourg/2026/02/14/ouvert-depuis-peu-le-fun-galaxy-de-libramont-est-le-temple-du-loisir-il-existait-une-vraie-attention-da-la-region-O3N5FDHWYFALDFQH6CNHFVNGTE/",site:"DH.be"},
- {n:"Parc de Bonance",p:"Libramont",km:"ca. 25 km",t:"buiten",w:true,age:"3+",ageOk:true,
+ {n:"Domaine de Chevetogne",p:"Chevetogne (Ciney)",km:"ca. 45 km",t:"buiten",free:false,age:"3+",ageOk:true,
+  pts:["14 speeltuinen met hutten, loopbruggen, klimtoestellen en waterspelletjes","Minigolf, treintje en bootjes op de vijver","Speurtocht in het bos voor gezinnen: “Sur les traces de Noisette” (ongeveer 2 uur)","Het hele jaar open, uren en prijzen hangen af van de periode"],
+  url:"https://www.domainedechevetogne.be",site:"domainedechevetogne.be"},
+ {n:"Parc Chlorophylle",p:"Dochamps (Manhay)",km:"ca. 40 km",t:"buiten",free:false,age:"3+",ageOk:true,
+  pts:["Bospad van 2 km met een boomtoppenpad","Een dertigtal houten speeltoestellen: glijbanen, tunnels, klimpiramides","In het seizoen dagelijks 10:00–17:00 (kijk de kalender na)"],
+  url:"https://parcchlorophylle.com/en-GB",site:"parcchlorophylle.com"},
+ {n:"Parc de Bonance",p:"Libramont",km:"ca. 25 km",t:"buiten",free:true,age:"3+",ageOk:true,
   pts:["Speeltuin aangepast aan jonge kinderen","Plantendoolhof","Overdekte picknickplek","Gratis"],
   url:"https://www.info-lux.com/?p=1699003",site:"info-lux.com"},
- {n:"Fourneau Saint-Michel",p:"Saint-Hubert",km:"ca. 8 km",t:"buiten",w:false,age:"3+",ageOk:true,
-  pts:["Openluchtmuseum met meer dan 50 oude gebouwen: boerderijen, een school, een bakoven","Museum open van ca. 27/02 tot 03/11, op maandag dicht","0–5 jaar gratis · 6–12 jaar €2"],
-  warn:"Museum in de winter waarschijnlijk dicht; het domein is wel open voor een wandeling",
-  url:"https://www.fourneausaintmichel.be",site:"fourneausaintmichel.be"},
- {n:"Euro Space Center",p:"Transinne",km:"ca. 15 km",t:"binnen",w:true,age:"vooral 6 jaar",ageOk:false,
-  pts:["Open tijdens alle schoolvakanties","Kinderen kleiner dan 1,10 m mogen gratis binnen"],
+ {n:"Fun Galaxy",p:"Libramont",km:"ca. 25 km",t:"binnen",free:false,age:"3+",ageOk:true,
+  pts:["Speeltuin van 160 m² op twee niveaus voor de jongsten","Je kunt er ook eten","Goed plan B als het regent; kijk de uren na"],
+  url:"https://www.dhnet.be/regions/luxembourg/2026/02/14/ouvert-depuis-peu-le-fun-galaxy-de-libramont-est-le-temple-du-loisir-il-existait-une-vraie-attention-da-la-region-O3N5FDHWYFALDFQH6CNHFVNGTE/",site:"DH.be"},
+ {n:"Euro Space Center",p:"Transinne",km:"ca. 15 km",t:"binnen",free:true,age:"vooral 6 jaar",ageOk:false,
+  pts:["Ruimtevaartpark, grotendeels binnen","Kinderen kleiner dan 1,10 m mogen gratis binnen","Kijk de openingskalender na voor jouw datum in mei"],
   warn:"De meeste activiteiten vanaf 1,10 m, de Space Rotor vanaf 1,30 m",
   url:"https://www.eurospacecenter.be/en/infos-tarifs",site:"eurospacecenter.be"}
+];
+const ads=[
+ {t:"Glen Hubertus 12",k:"Single malt whisky",l:"De kinderen slapen. Jij verdient dit.",l1:"GLEN",l2:"HUBERTUS",bg:"linear-gradient(160deg,#2a1608,#5b3214 60%,#a0621f)",g:"#c9852f"},
+ {t:"Fourneau Fire",k:"Small batch bourbon",l:"Smeedijzer-sterk, na een dag vol speeltuinen.",l1:"FOURNEAU",l2:"FIRE",bg:"linear-gradient(160deg,#1c0c06,#6a1f0e 60%,#c4561c)",g:"#b4521c"},
+ {t:"Sanglier Reserve",k:"Blended whisky",l:"Voor als de everzwijnen niet de enigen zijn die knorren.",l1:"SANGLIER",l2:"RESERVE",bg:"linear-gradient(160deg,#101a12,#2f3b1e 60%,#8a7a2c)",g:"#a8862c"},
+ {t:"Lesse Valley Rye",k:"Straight rye bourbon-stijl",l:"Ondergronds gerijpt. Bovengronds genoten.",l1:"LESSE",l2:"VALLEY",bg:"linear-gradient(160deg,#0f1424,#2c2a4a 60%,#8a5a2c)",g:"#9a6a34"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById("grid");
 let filter="all";
-try{const f=localStorage.getItem("sh-filter");if(f)filter=f}catch(e){}
+try{const f=localStorage.getItem("sh-filter-mei");if(f)filter=f}catch(e){}
 function render(){
-  const list=items.filter(i=>filter==="all"||(filter==="winter"?i.w:i.t===filter));
+  const list=items.filter(i=>filter==="all"||(filter==="gratis"?i.free:i.t===filter));
   grid.innerHTML=list.length?list.map(i=>`
     <article class="card">
       <div class="top"><h3>${esc(i.n)}</h3><span class="km">${esc(i.km)}</span></div>
@@ -196,29 +226,37 @@ function render(){
         <span class="tag">${esc(i.p)}</span>
         <span class="tag">${i.t==="binnen"?"Binnen":"Buiten"}</span>
         <span class="tag ${i.ageOk?"ok":"warn"}">Leeftijd: ${esc(i.age)}</span>
-        <span class="tag ${i.w?"ok":"warn"}">${i.w?"Open in de winter":"Winter: dicht"}</span>
+        ${i.free?`<span class="tag ok">Gratis of goedkoop voor kleuters</span>`:""}
       </div>
       <ul>${i.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
-      ${i.warn?`<div class="tags"><span class="tag warn" style="white-space:normal">⚠ ${esc(i.warn)}</span></div>`:""}
+      ${i.warn?`<div class="tags"><span class="tag warn">⚠ ${esc(i.warn)}</span></div>`:""}
       <a class="go" href="${esc(i.url)}" target="_blank" rel="noopener">Bekijk op ${esc(i.site)} →</a>
     </article>`).join(""):`<p class="empty">Geen uitstappen voor deze filter.</p>`;
   document.querySelectorAll(".filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));
 }
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;try{localStorage.setItem("sh-filter",filter)}catch(e){}render()}));
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.f;try{localStorage.setItem("sh-filter-mei",filter)}catch(e){}render()}));
 render();
 document.getElementById("src").innerHTML=items.map(i=>`<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.n)} – ${esc(i.site)}</a></li>`).join("")+
  `<li><a href="https://www.rtbf.be/article/saint-hubert-et-son-parc-a-gibier-vous-attendent-pour-une-visite-11281435" target="_blank" rel="noopener">RTBF – Saint-Hubert en zijn wildpark (uren en prijzen)</a></li>`+
- `<li><a href="https://www.eurospacecenter.be/en/blog/consult/5" target="_blank" rel="noopener">Euro Space Center – lengtevereisten</a></li>`+
- `<li><a href="https://grotte-de-han.be/en/news/winter-holidays" target="_blank" rel="noopener">Grottes de Han – wintervakantie</a></li>`+
- `<li><a href="https://whichmuseum.co.uk/museum/musees-du-fourneau-saint-michel-saint-hubert-1983" target="_blank" rel="noopener">Whichmuseum – Fourneau Saint-Michel (seizoen en prijzen)</a></li>`;
-/* whiskey pop-up om de 30 seconden */
+ `<li><a href="https://whichmuseum.co.uk/museum/musees-du-fourneau-saint-michel-saint-hubert-1983" target="_blank" rel="noopener">Whichmuseum – Fourneau Saint-Michel (seizoen en prijzen)</a></li>`+
+ `<li><a href="https://paperjam.lu/article/grotte-han-et-son-parc-animali" target="_blank" rel="noopener">Paperjam – Grottes de Han (wildpark, safari-car, gratis onder 4 jaar)</a></li>`+
+ `<li><a href="https://www.info-lux.com/domaine-chevetogne-ciney/" target="_blank" rel="noopener">info-lux – Domaine de Chevetogne</a></li>`+
+ `<li><a href="https://www.dhnet.be/regions/namur/2026/04/28/chevetogne-lance-une-chasse-au-tresor-en-foret-pour-les-familles-7LPOATYLJNDNPLVFGOVCMT4C2Y/" target="_blank" rel="noopener">DH – Speurtocht “Sur les traces de Noisette”</a></li>`+
+ `<li><a href="https://www.info-lux.com/parc-chlorophylle-manhay/" target="_blank" rel="noopener">info-lux – Parc Chlorophylle</a></li>`+
+ `<li><a href="https://www.eurospacecenter.be/en/blog/consult/5" target="_blank" rel="noopener">Euro Space Center – lengtevereisten</a></li>`;
+/* drank-pop-up om de 30 seconden, telkens een ander fictief merk */
 const ad=document.getElementById("ad");
+let ai=0;
+const $=id=>document.getElementById(id);
+function fill(){const a=ads[ai%ads.length];ai++;
+  $("ad-box").style.background=a.bg;$("ad-title").textContent=a.t;$("ad-kind").textContent=a.k;$("ad-line").textContent=a.l;
+  $("ad-l1").textContent=a.l1;$("ad-l2").textContent=a.l2;$("ad-glass").setAttribute("fill",a.g)}
 const hide=()=>ad.classList.remove("show");
-document.getElementById("ad-close").addEventListener("click",hide);
-document.getElementById("ad-ok").addEventListener("click",hide);
+$("ad-close").addEventListener("click",hide);
+$("ad-ok").addEventListener("click",hide);
 ad.addEventListener("click",e=>{if(e.target===ad)hide()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
-setInterval(()=>{if(!ad.classList.contains("show")){ad.classList.add("show");document.getElementById("ad-ok").focus()}},30000);
+setInterval(()=>{if(!ad.classList.contains("show")){fill();ad.classList.add("show");$("ad-ok").focus()}},30000);
 }
 </script>
 </body>
